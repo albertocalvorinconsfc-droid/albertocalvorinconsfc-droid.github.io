@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>FC 27 — 5 Grandes Ligas, Carrera 3D, Champions y 2P QR</title>
+  <meta name="description" content="App de fútbol 3D estilo EA Sports FC 27: 5 Grandes Ligas, Modo Carrera Jugador y Portero 3D, Modo Manager, Champions League, 2 Jugadores con QR y Ultimate Team." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-stadium" aria-hidden="true">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" data-nav="home">
+        <div class="brand-triangle" aria-hidden="true">
+          <svg viewBox="0 0 36 32" width="28" height="25">
+            <polygon points="3,29 18,3 33,29" fill="none" stroke="#c8ff00" stroke-width="3.2" stroke-linejoin="round" />
+            <polygon points="10,25 18,11 26,25" fill="#c8ff00" opacity="0.2" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">FC <strong>27</strong></span>
+          <span class="brand-sub">3D EDITION · 5 LIGAS</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <button class="nav-pill active" data-nav="home">Inicio</button>
+        <button class="nav-pill" data-nav="quick3d">Partido 3D</button>
+        <button class="nav-pill" data-nav="career">Carreras 3D</button>
+        <button class="nav-pill" data-nav="manager">Manager &amp; Copas</button>
+        <button class="nav-pill" data-nav="friends">Amigos QR</button>
+        <button class="nav-pill" data-nav="ut">Ultimate Team</button>
+      </nav>
+
+      <div class="wallet">
+        <div class="wallet-chip coins-chip" title="Monedas FC">
+          <span class="coin-dot" aria-hidden="true"></span>
+          <strong id="hdr-coins">45.000</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-bg-triangles" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-badge">5 GRANDES LIGAS · PARTIDOS 3D · UT · 2P QR</div>
+          <h1 class="hero-title">ENTRA AL PARTIDO EN <span>FC 27 3D</span></h1>
+          <p class="hero-desc">Elige una acción y juega sin rodeos: partido 3D, carrera de Jugador o Portero, Manager, Ultimate Team o duelo QR. Defiende tu portería durante todo el partido con controles táctiles.</p>
+          <div class="hero-actions">
+            <button class="btn btn-volt" data-nav="quick3d">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Partido 3D Ahora
+            </button>
+            <button class="btn btn-outline" data-nav="friends">Jugar 2P con QR</button>
+            <button class="btn btn-outline" data-nav="career">Carrera Pro / Portero</button>
+          </div>
+        </div>
+        <div class="hero-leagues-pills">
+          <span class="lg-pill">🇪🇸 LaLiga</span>
+          <span class="lg-pill">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier</span>
+          <span class="lg-pill">🇮🇹 Serie A</span>
+          <span class="lg-pill">🇩🇪 Bundesliga</span>
+          <span class="lg-pill">🇫🇷 Ligue 1</span>
+          <span class="lg-pill volt-pill">★ Champions</span>
+        </div>
+      </div>
+
+      <!-- Modes Hub Grid -->
+      <div class="modes-grid">
+        <button class="mode-card mode-volt" data-nav="quick3d">
+          <span class="mode-tag">3D EN VIVO</span>
+          <h3>Partido Rápido 3D</h3>
+          <p>Elige dos clubes de las 5 grandes ligas y juega en un estadio 3D con controles táctiles o teclado.</p>
+        </button>
+
+        <button class="mode-card mode-cyan" data-nav="career" data-subtab="pro">
+          <span class="mode-tag">PRO 3D</span>
+          <h3>Carrera de Jugador</h3>
+          <p>Cámara tercera persona detrás de tu crack: pide pases, marca goles, sube GRL y recibe ofertas.</p>
+        </button>
+
+        <button class="mode-card mode-emerald" data-nav="career" data-subtab="gk">
+          <span class="mode-tag">GUARDAMETA 3D</span>
+          <h3>Carrera de Portero</h3>
+          <p>Vista 3D desde tu portería: lee el remate y lánzate en estirada para hacer paradones imposibles.</p>
+        </button>
+
+        <button class="mode-card mode-gold" data-nav="manager" data-subtab="mgr">
+          <span class="mode-tag">ENTRENADOR</span>
+          <h3>Modo Manager</h3>
+          <p>Gestiona presupuesto, ficha estrellas de las 5 ligas, entrena y pelea por el título de Liga.</p>
+        </button>
+
+        <button class="mode-card mode-purple" data-nav="manager" data-subtab="ucl">
+          <span class="mode-tag">TORNEOS</span>
+          <h3>Champions &amp; Ligas</h3>
+          <p>Cuadro eliminatorio de Champions League (Cuartos, Semis y Final) y temporadas de las 5 ligas.</p>
+        </button>
+
+        <button class="mode-card mode-pink" data-nav="friends">
+          <span class="mode-tag">MULTIJUGADOR QR</span>
+          <h3>Contra Amigos (QR)</h3>
+          <p>Genera un QR para que tu amigo lo escanee y jueguen Partido 3D o Penaltis 3D en tiempo real.</p>
+        </button>
+
+        <button class="mode-card mode-volt mode-ut-home" data-nav="ut">
+          <span class="mode-tag">PLANTILLA UT</span>
+          <h3>Ultimate Team</h3>
+          <p>Abre sobres con probabilidades transparentes, mejora tu plantilla y salta a un partido 3D.</p>
+        </button>
+      </div>
+
+      <!-- 5 Big Leagues Explorer -->
+      <div class="panel" style="margin-top:16px">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Explorar las 5 Grandes Ligas</h2>
+            <p class="panel-sub">34 clubes y sus estrellas, listos para jugar en 3D</p>
+          </div>
+          <button class="btn btn-sm btn-outline" data-nav="ut">Ultimate Team →</button>
+        </div>
+        <div class="league-tabs" id="home-league-tabs"></div>
+        <div class="clubs-grid" id="home-clubs-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: QUICK MATCH 3D ==================== -->
+    <section id="view-quick3d" class="view">
+      <div class="view-header">
+        <div>
+          <h2 class="view-title">Partido Normal 3D</h2>
+          <p class="view-sub">Selecciona dos equipos de cualquiera de las 5 grandes ligas y salta al campo</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="vs-picker">
+          <div class="picker-col">
+            <label class="field-label">Equipo Local (Tú)</label>
+            <select id="qm-home-league" class="fc-select btn-block"></select>
+            <select id="qm-home-club" class="fc-select btn-block" style="margin-top:8px"></select>
+            <div class="club-preview" id="qm-home-preview"></div>
+          </div>
+
+          <div class="vs-badge">VS</div>
+
+          <div class="picker-col">
+            <label class="field-label">Equipo Visitante (IA)</label>
+            <select id="qm-away-league" class="fc-select btn-block"></select>
+            <select id="qm-away-club" class="fc-select btn-block" style="margin-top:8px"></select>
+            <div class="club-preview" id="qm-away-preview"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <div style="min-width:160px">
+              <label class="field-label" for="qm-weather">Clima del Partido</label>
+              <select id="qm-weather" class="fc-select">
+                <option value="random">Aleatorio</option>
+                <option value="sunny">Soleado (Día)</option>
+                <option value="night">Noche (Focos)</option>
+                <option value="rain">Lluvia intensa</option>
+                <option value="snow">Nieve (Balón naranja)</option>
+                <option value="fog">Niebla densa</option>
+              </select>
+            </div>
+            <div style="font-size:12px;color:var(--muted);max-width:340px">
+              Móvil: mantén TIRAR para potencia y desliza (↓ Colocado · ↑ Vaselina · ← Potente · → Raso). Sin balón cambia a defensa (Entrada / Agresiva / 2.º Def).
+            </div>
+          </div>
+          <button id="btn-start-quick3d" class="btn btn-volt btn-lg">JUGAR PARTIDO 3D</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:14px">
+        <div id="lineup-editor-quick"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: CAREERS 3D (PRO & GK) ==================== -->
+    <section id="view-career" class="view">
+      <div class="view-header">
+        <div>
+          <h2 class="view-title">Modo Carrera 3D</h2>
+          <p class="view-sub">Elige tu camino: futbolista profesional en tercera persona o guardameta en portería</p>
+        </div>
+        <div class="subtab-bar">
+          <button class="subtab-btn active" data-career-tab="pro">Jugador Pro 3D</button>
+          <button class="subtab-btn" data-career-tab="gk">Portero 3D</button>
+        </div>
+      </div>
+
+      <!-- SUBTAB: PLAYER PRO CAREER -->
+      <div id="career-pro-pane">
+        <div class="career-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title" id="pro-card-name">Tu Futbolista Pro</h3>
+                <p class="panel-sub" id="pro-card-club">Real Madrid · LaLiga EA Sports</p>
+              </div>
+              <span class="badge-pill" id="pro-card-ovr">GRL 79</span>
+            </div>
+
+            <div class="stats-strip" style="margin-bottom:14px">
+              <div class="stat-box"><span class="stat-label">Partidos</span><strong class="stat-value" id="pro-st-apps">0</strong></div>
+              <div class="stat-box"><span class="stat-label">Goles</span><strong class="stat-value volt" id="pro-st-goals">0</strong></div>
+              <div class="stat-box"><span class="stat-label">Nota Media</span><strong class="stat-value cyan" id="pro-st-rating">6.5</strong></div>
+              <div class="stat-box"><span class="stat-label">XP Nivel</span><strong class="stat-value" id="pro-st-xp">0/100</strong></div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label class="field-label">Nombre del Jugador</label>
+                <input type="text" id="pro-input-name" class="fc-input btn-block" maxlength="18" placeholder="Ej. Alberto" />
+              </div>
+              <div>
+                <label class="field-label">Posición</label>
+                <select id="pro-input-pos" class="fc-select btn-block">
+                  <option value="DC">Delantero Centro (DC)</option>
+                  <option value="EI">Extremo Izquierdo (EI)</option>
+                  <option value="ED">Extremo Derecho (ED)</option>
+                  <option value="MCO">Mediapunta (MCO)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-top:10px">
+              <div>
+                <label class="field-label">Liga</label>
+                <select id="pro-input-league" class="fc-select btn-block"></select>
+              </div>
+              <div>
+                <label class="field-label">Club Actual</label>
+                <select id="pro-input-club" class="fc-select btn-block"></select>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+              <button id="btn-play-pro-match" class="btn btn-volt btn-lg">Jugar Siguiente Partido 3D</button>
+              <button id="btn-save-pro" class="btn btn-outline">Guardar Perfil</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Ofertas de Traspaso</h3>
+                <p class="panel-sub">Clubes de las 5 grandes ligas interesados en tu crack</p>
+              </div>
+            </div>
+            <div id="pro-offers-list" class="offers-list"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div id="lineup-editor-pro"></div>
+        </div>
+      </div>
+
+      <!-- SUBTAB: GOALKEEPER CAREER -->
+      <div id="career-gk-pane" class="hidden">
+        <div class="career-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title" id="gk-card-name">Tu Portero Pro</h3>
+                <p class="panel-sub" id="gk-card-club">FC Barcelona · LaLiga EA Sports</p>
+              </div>
+              <span class="badge-pill" id="gk-card-ovr">GRL 78</span>
+            </div>
+
+            <div class="stats-strip" style="margin-bottom:14px">
+              <div class="stat-box"><span class="stat-label">Partidos</span><strong class="stat-value" id="gk-st-apps">0</strong></div>
+              <div class="stat-box"><span class="stat-label">Paradas</span><strong class="stat-value volt" id="gk-st-saves">0</strong></div>
+              <div class="stat-box"><span class="stat-label">Porterías a 0</span><strong class="stat-value cyan" id="gk-st-cs">0</strong></div>
+              <div class="stat-box"><span class="stat-label">XP Nivel</span><strong class="stat-value" id="gk-st-xp">0/100</strong></div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label class="field-label">Nombre del Portero</label>
+                <input type="text" id="gk-input-name" class="fc-input btn-block" maxlength="18" placeholder="Ej. Alberto GK" />
+              </div>
+              <div>
+                <label class="field-label">Club Actual</label>
+                <select id="gk-input-club" class="fc-select btn-block"></select>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+              <button id="btn-play-gk-match" class="btn btn-volt btn-lg">Defender Portería en 3D</button>
+              <button id="btn-save-gk" class="btn btn-outline">Guardar Portero</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Cómo se juega de Portero 3D</h3>
+                <p class="panel-sub">Reflejos puros desde tu línea de gol</p>
+              </div>
+            </div>
+            <p style="font-size:13.5px;color:#b7c4db;line-height:1.55;margin:0 0 12px">
+              Juega el partido completo desde la portería mientras tus compañeros atacan. Mueve al portero con el joystick, pulsa ESTIRADA para parar y DESPEJE para sacar el balón.
+            </p>
+            <div id="gk-offers-list" class="offers-list"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div id="lineup-editor-gk"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MANAGER & CHAMPIONS ==================== -->
+    <section id="view-manager" class="view">
+      <div class="view-header">
+        <div>
+          <h2 class="view-title">Modo Manager, Ligas y Champions</h2>
+          <p class="view-sub">Dirige tu club en cualquiera de las 5 grandes ligas o conquista la Champions League</p>
+        </div>
+        <div class="subtab-bar">
+          <button class="subtab-btn active" data-mgr-tab="mgr">Modo Manager (Liga)</button>
+          <button class="subtab-btn" data-mgr-tab="ucl">Champions League</button>
+        </div>
+      </div>
+
+      <!-- SUBTAB: MANAGER -->
+      <div id="mgr-league-pane">
+        <div class="panel" style="margin-bottom:14px">
+          <div class="mgr-top-bar">
+            <div class="mgr-club-select">
+              <select id="mgr-league-select" class="fc-select"></select>
+              <select id="mgr-club-select" class="fc-select"></select>
+              <button id="btn-mgr-new" class="btn btn-sm btn-outline">Nueva Temporada</button>
+            </div>
+            <div class="mgr-kpis">
+              <div class="wallet-chip"><span class="chip-label">PRESUPUESTO</span><strong id="mgr-budget">180M €</strong></div>
+              <div class="wallet-chip"><span class="chip-label">JORNADA</span><strong id="mgr-round">1 / 7</strong></div>
+              <div class="wallet-chip"><span class="chip-label">GRL CLUB</span><strong id="mgr-ovr">90</strong></div>
+            </div>
+          </div>
+
+          <div class="mgr-next-match" id="mgr-next-box">
+            <div>
+              <span class="hero-badge" style="margin-bottom:4px" id="mgr-next-badge">PRÓXIMO PARTIDO DE LIGA</span>
+              <h3 id="mgr-next-title" style="margin:2px 0;font-family:var(--font-display);font-size:26px">Real Madrid vs FC Barcelona</h3>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button id="btn-mgr-play3d" class="btn btn-volt">Jugar en 3D</button>
+              <button id="btn-mgr-sim" class="btn btn-outline">Simular Jornada</button>
+              <button id="btn-mgr-train" class="btn btn-outline">Entrenar (+1 GRL · 15M €)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title" id="mgr-table-title">Clasificación — LaLiga EA Sports</h3>
+                <p class="panel-sub">Tabla en tiempo real de la temporada</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="league-table" id="mgr-table">
+                <thead>
+                  <tr><th>#</th><th>Club</th><th>PJ</th><th>V</th><th>E</th><th>D</th><th>DG</th><th>PTS</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Fichajes de Manager</h3>
+                <p class="panel-sub">Refuerza tu club con jugadores de las 5 ligas (+1 GRL cada fichaje)</p>
+              </div>
+            </div>
+            <div id="mgr-transfers" class="offers-list"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div id="lineup-editor-mgr"></div>
+        </div>
+      </div>
+
+      <!-- SUBTAB: CHAMPIONS LEAGUE -->
+      <div id="mgr-ucl-pane" class="hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">UEFA Champions League — Fase Final</h3>
+              <p class="panel-sub">Cuartos de Final, Semifinales y Gran Final en 3D</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <select id="ucl-club-select" class="fc-select"></select>
+              <button id="btn-ucl-reset" class="btn btn-sm btn-outline">Nuevo Sorteo</button>
+            </div>
+          </div>
+
+          <div id="ucl-status-banner" class="mgr-next-match" style="margin-bottom:16px">
+            <div>
+              <span class="hero-badge" style="margin-bottom:4px" id="ucl-round-badge">CUARTOS DE FINAL</span>
+              <h3 id="ucl-next-title" style="margin:2px 0;font-family:var(--font-display);font-size:26px">Tu eliminatoria</h3>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button id="btn-ucl-play3d" class="btn btn-volt">Jugar Eliminatoria 3D</button>
+              <button id="btn-ucl-sim" class="btn btn-outline">Simular Ronda</button>
+            </div>
+          </div>
+
+          <div class="bracket-grid" id="ucl-bracket"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: FRIENDS 2P QR ==================== -->
+    <section id="view-friends" class="view">
+      <div class="view-header">
+        <div>
+          <h2 class="view-title">Contra Amigos · Modo 2 Jugadores con QR</h2>
+          <p class="view-sub">Escanea el código QR desde otro móvil para jugar en directo por WebRTC P2P</p>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <!-- Create Room + QR -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">1. Crear Sala y Mostrar QR</h3>
+              <p class="panel-sub">Tu amigo escanea el QR con su cámara y entra directo a tu partido</p>
+            </div>
+            <span class="badge-pill" id="qr-conn-status">Sin sala</span>
+          </div>
+
+          <div class="form-row" style="margin-bottom:12px">
+            <div>
+              <label class="field-label">Tipo de Duelo 2P</label>
+              <select id="qr-game-type" class="fc-select btn-block">
+                <option value="match3d">Partido 3D Online 1v1</option>
+                <option value="penalties">Tanda de Penaltis 3D 1v1</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Tu Equipo (Local)</label>
+              <select id="qr-host-club" class="fc-select btn-block"></select>
+            </div>
+          </div>
+          <div style="margin-bottom:12px">
+            <label class="field-label" for="qr-weather">Clima de la Sala</label>
+            <select id="qr-weather" class="fc-select btn-block">
+              <option value="random">Aleatorio</option>
+              <option value="sunny">Soleado (Día)</option>
+              <option value="night">Noche (Focos)</option>
+              <option value="rain">Lluvia intensa</option>
+              <option value="snow">Nieve</option>
+              <option value="fog">Niebla densa</option>
+            </select>
+          </div>
+
+          <button id="btn-create-qr" class="btn btn-volt btn-block">Generar Sala y Código QR</button>
+
+          <div id="qr-display-box" class="qr-box hidden">
+            <div id="qr-svg-holder" class="qr-svg"></div>
+            <div class="qr-meta">
+              <div style="font-size:12px;color:var(--muted)">Código de sala:</div>
+              <strong id="qr-room-code" style="font-family:var(--font-display);font-size:28px;color:var(--volt);letter-spacing:0.08em">---</strong>
+              <button id="btn-copy-qr-link" class="btn btn-sm btn-outline" style="margin-top:8px">Copiar Enlace de Invitación</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Join Room or Local 2P -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">2. Unirse por Código o Jugar Local</h3>
+              <p class="panel-sub">Si escaneaste el QR te conectarás automáticamente</p>
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px">
+            <label class="field-label">Tu Equipo (Visitante)</label>
+            <select id="qr-guest-club" class="fc-select btn-block"></select>
+          </div>
+
+          <label class="field-label">Código de Sala de tu Amigo</label>
+          <div style="display:flex;gap:8px;margin-bottom:14px">
+            <input type="text" id="qr-join-input" class="fc-input" style="flex:1;min-width:0" placeholder="Ej. fc27-4821" />
+            <button id="btn-join-qr" class="btn btn-volt">Unirse</button>
+          </div>
+
+          <div class="panel" style="background:rgba(255,255,255,0.03);margin-top:12px">
+            <h4 style="margin:0 0 6px;font-family:var(--font-display);font-size:20px;text-transform:uppercase">Modo Local 2P (Mismo Móvil)</h4>
+            <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted)">
+              ¿Estáis juntos sin buena cobertura? Jugad una Tanda de Penaltis 3D por turnos en la misma pantalla (J1 tira, J2 es portero, y cambiáis).
+            </p>
+            <button id="btn-local-penalties" class="btn btn-outline btn-block">Jugar Penaltis 3D Local (2P)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ULTIMATE TEAM ==================== -->
+    <section id="view-ut" class="view">
+      <div class="view-header">
+        <div>
+          <h2 class="view-title">Ultimate Team — Sobres &amp; Mercado</h2>
+          <p class="view-sub" id="ut-club-count">Construye tu plantilla, conoce las probabilidades de cada sobre y juega con tus cartas</p>
+        </div>
+        <div class="subtab-bar">
+          <button class="subtab-btn active" data-ut-tab="packs">Tienda de Sobres</button>
+          <button class="subtab-btn" data-ut-tab="market">Mercado Estrellas</button>
+        </div>
+      </div>
+
+      <div id="ut-packs-pane">
+        <div class="panel ut-squad-panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Alineación Ultimate Team y Partido</h3>
+              <p class="panel-sub">Elige formación, táctica y tus 5 titulares tocando dos cartas para intercambiarlas.</p>
+            </div>
+            <span class="badge-pill">UT · PARTIDO 3D</span>
+          </div>
+          <div class="ut-squad-layout">
+            <div id="ut-squad" class="ut-squad-editor" aria-live="polite">
+              <div class="ut-squad-empty">Tu plantilla aparecerá aquí cuando tengas cartas.</div>
+            </div>
+            <div class="ut-match-setup">
+              <label class="field-label" for="ut-opponent">Rival</label>
+              <select id="ut-opponent" class="fc-select btn-block"></select>
+              <button id="btn-ut-play3d" class="btn btn-volt btn-lg btn-block">JUGAR PARTIDO 3D</button>
+            </div>
+          </div>
+        </div>
+        <div class="packs-grid" id="packs-grid"></div>
+      </div>
+
+      <div id="ut-market-pane" class="hidden">
+        <div class="market-filters">
+          <input type="search" id="market-search" class="fc-input" placeholder="Buscar jugador (Yamal, Mbappé, Kane, Wirtz, Zidane)..." />
+          <select id="market-tier" class="fc-select">
+            <option value="ALL">Todas las cartas</option>
+            <option value="icon">ICONOS</option>
+            <option value="toty">TOTY</option>
+            <option value="special">Especial</option>
+            <option value="gold">Oro Único</option>
+          </select>
+        </div>
+        <div class="market-grid" id="market-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FULLSCREEN 3D ARENA OVERLAY ==================== -->
+  <div id="arena-overlay" class="arena-overlay hidden" role="dialog" aria-modal="true">
+    <div class="arena-topbar">
+      <div class="arena-scoreboard">
+        <span class="sb-pill" id="ar-home-name">RMA</span>
+        <strong class="ar-score"><span id="ar-score-h">0</span> - <span id="ar-score-a">0</span></strong>
+        <span class="sb-pill away" id="ar-away-name">FCB</span>
+        <span class="ar-clock" id="ar-clock">00'</span>
+        <span class="ar-cards hidden" id="ar-cards-badge" title="Tarjetas en partido"></span>
+        <span class="ar-badge hidden" id="ar-pro-rating">NOTA 6.5</span>
+      </div>
+      <div class="arena-top-actions">
+        <button id="btn-cam-toggle" type="button" class="btn btn-sm btn-outline hidden">CÁM: TV</button>
+        <button id="btn-weather-toggle" type="button" class="btn btn-sm btn-outline hidden" title="Cambiar clima del partido">CLIMA: NOCHE</button>
+        <button id="btn-voice-toggle" type="button" class="btn btn-sm btn-outline voice-on" aria-pressed="true" title="Activar o silenciar narración por voz">VOZ: ON</button>
+        <button id="btn-sfx-toggle" type="button" class="btn btn-sm btn-outline sfx-on" aria-pressed="true" title="Activar o silenciar sonido de grada y pitidos del árbitro">GRADA: ON</button>
+        <button id="btn-exit-arena" type="button" class="btn btn-sm btn-danger">Salir</button>
+      </div>
+    </div>
+
+    <div class="arena-stage-wrap">
+      <div id="arena-3d-canvas" class="arena-3d-canvas"></div>
+
+      <!-- Live Spanish Match Commentary Ticker -->
+      <div id="ar-commentary-bar" class="ar-commentary hidden" role="status" aria-live="polite">
+        <span class="comm-live"><i class="comm-dot"></i>EN VIVO</span>
+        <span id="ar-commentary-text" class="comm-text">¡Bienvenidos al estadio! Todo listo para el saque inicial.</span>
+      </div>
+
+      <!-- Goal Flash -->
+      <div id="ar-goal-flash" class="ar-goal-flash hidden">
+        <div class="goal-flash" id="ar-flash-title">¡GOOOOL!</div>
+        <div class="goal-scorer" id="ar-flash-sub">Mbappé 34'</div>
+      </div>
+
+      <!-- Instant 3D Goal Replay HUD -->
+      <div id="ar-replay-hud" class="ar-replay-hud hidden" role="status" aria-live="polite">
+        <div class="replay-pill">
+          <span class="replay-dot"></span>
+          <span class="replay-tag">REPETICIÓN · 0.5x</span>
+          <strong id="ar-replay-scorer" class="replay-scorer">Gol</strong>
+        </div>
+        <button id="btn-skip-replay" type="button" class="btn btn-sm btn-outline replay-skip">Saltar ⏭</button>
+      </div>
+
+      <!-- Shot Power & Gesture Meter (FC Mobile style) -->
+      <div id="ar-shot-meter" class="ar-shot-meter hidden" aria-hidden="true">
+        <span id="ar-shot-type" class="shot-type-tag">TIRO NORMAL</span>
+        <div class="shot-power-track">
+          <div id="ar-shot-power-fill" class="shot-power-fill"></div>
+        </div>
+      </div>
+
+      <!-- Match 3D Touch Controls (FC Mobile contextual Attack / Defense) -->
+      <div id="ar-touch-controls" class="ar-controls mode-attack hidden">
+        <div class="joy-base" id="joy-base">
+          <div class="joy-knob" id="joy-knob"></div>
+        </div>
+        <div class="action-pad" id="ar-action-pad">
+          <button type="button" class="act-btn act-shoot" id="btn-act-shoot">
+            <span class="act-label">TIRAR</span>
+            <i class="act-dir act-dir-u"></i><i class="act-dir act-dir-d"></i>
+            <i class="act-dir act-dir-l"></i><i class="act-dir act-dir-r"></i>
+          </button>
+          <button type="button" class="act-btn act-through" id="btn-act-through">
+            <span class="act-label">FILTRADO</span>
+            <i class="act-dir act-dir-u"></i><i class="act-dir act-dir-d"></i>
+            <i class="act-dir act-dir-l"></i><i class="act-dir act-dir-r"></i>
+          </button>
+          <button type="button" class="act-btn act-pass" id="btn-act-pass">
+            <span class="act-label">PASAR</span>
+            <i class="act-dir act-dir-u"></i><i class="act-dir act-dir-d"></i>
+            <i class="act-dir act-dir-l"></i><i class="act-dir act-dir-r"></i>
+          </button>
+          <button type="button" class="act-btn act-sprint" id="btn-act-sprint">
+            <span class="act-label">SPRINT<br>Y FINTA</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- GK / Penalty 3D Zone Picker Overlay -->
+      <div id="ar-goal-zones" class="ar-gk-panel hidden">
+        <div class="ar-gk-prompt" id="ar-gk-prompt">¡ELIGE DÓNDE LANZARTE!</div>
+        <div class="gk-timer-track hidden" id="ar-gk-timer-track">
+          <div class="gk-timer-fill" id="ar-gk-timer-fill"></div>
+        </div>
+        <div class="goal-frame" id="ar-zone-grid">
+          <button type="button" class="goal-zone" data-slot="tl">Escuadra Izq.</button>
+          <button type="button" class="goal-zone" data-slot="tc">Arriba Centro</button>
+          <button type="button" class="goal-zone" data-slot="tr">Escuadra Der.</button>
+          <button type="button" class="goal-zone" data-slot="bl">Raso Izq.</button>
+          <button type="button" class="goal-zone" data-slot="bc">Centro Bajo</button>
+          <button type="button" class="goal-zone" data-slot="br">Raso Der.</button>
+        </div>
+      </div>
+
+      <!-- Post-match Tie-breaker Card (shown on Draw) -->
+      <div id="ar-tiebreak-card" class="ar-finish hidden">
+        <div class="ar-finish-box tiebreak-box">
+          <span class="result-badge">¡EMPATE AL FINAL!</span>
+          <h3 class="result-score" id="ar-tb-score">1 - 1</h3>
+          <p class="tiebreak-sub" id="ar-tb-sub">Elige cómo quieres decidir el partido:</p>
+          <div class="tiebreak-actions">
+            <button type="button" id="btn-tb-penalties" class="btn btn-volt btn-block">Tanda de Penaltis 3D</button>
+            <button type="button" id="btn-tb-extratime" class="btn btn-outline btn-block">Jugar Prórroga (30')</button>
+            <button type="button" id="btn-tb-goldengoal" class="btn btn-outline btn-block">Gol de Oro (El primero gana)</button>
+            <button type="button" id="btn-tb-draw" class="btn btn-sm btn-danger btn-block">Dejar igual (Empate)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-match Result Card -->
+      <div id="ar-finish-card" class="ar-finish hidden">
+        <div class="ar-finish-box">
+          <span class="result-badge" id="ar-res-badge">FINAL DEL PARTIDO</span>
+          <h3 class="result-score" id="ar-res-score">2 - 1</h3>
+          <p class="result-reward" id="ar-res-summary">+5.000 monedas</p>
+          <button id="btn-ar-continue" class="btn btn-volt btn-lg btn-block">Continuar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pack Walkout Modal -->
+  <div id="pack-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="pack-modal-backdrop"></div>
+    <div class="walkout-stage" id="walkout-stage"></div>
+  </div>
+
+  <!-- Mobile Bottom Navigation (6 tabs — full access on phone!) -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button class="bnav-item active" data-nav="home">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button class="bnav-item" data-nav="quick3d">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>
+      <span>3D</span>
+    </button>
+    <button class="bnav-item" data-nav="career">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+      <span>Carrera</span>
+    </button>
+    <button class="bnav-item" data-nav="manager">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+      <span>Copas</span>
+    </button>
+    <button class="bnav-item" data-nav="friends">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+      <span>2P QR</span>
+    </button>
+    <button class="bnav-item" data-nav="ut">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.1,8.3 22,9.3 17,14.1 18.2,21 12,17.7 5.8,21 7,14.1 2,9.3 8.9,8.3"/></svg>
+      <span>UT</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- External Libraries (Pinned UMD CDNs) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/utils/SkeletonUtils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="data.js"></script>
+  <script src="engine3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
